@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bfc71d0282a4ce238256bafd0468e1ca",
+    "content-hash": "c8faf3b3381a5326bef012e6718ad0fd",
     "packages": [
         {
             "name": "guzzlehttp/guzzle",
@@ -698,20 +698,20 @@
         },
         {
             "name": "vemetric/vemetric-php",
-            "version": "v0.2.3",
+            "version": "v0.2.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/vemetric/vemetric-php.git",
-                "reference": "0bc6f6792e8aa644608dc6b221006a95ea54b108"
+                "reference": "63dd88dcbccab0837d3bd46ccc5131cd668cad29"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/vemetric/vemetric-php/zipball/0bc6f6792e8aa644608dc6b221006a95ea54b108",
-                "reference": "0bc6f6792e8aa644608dc6b221006a95ea54b108",
+                "url": "https://api.github.com/repos/vemetric/vemetric-php/zipball/63dd88dcbccab0837d3bd46ccc5131cd668cad29",
+                "reference": "63dd88dcbccab0837d3bd46ccc5131cd668cad29",
                 "shasum": ""
             },
             "require": {
-                "guzzlehttp/guzzle": "^7.0",
+                "guzzlehttp/guzzle": "^7.19.1",
                 "php": ">=8.1"
             },
             "require-dev": {
@@ -739,7 +739,7 @@
                 "issues": "https://github.com/vemetric/vemetric-php/issues",
                 "source": "https://github.com/vemetric/vemetric-php"
             },
-            "time": "2026-08-16T13:18:39+00:00"
+            "time": "2026-12-22T20:59:54+00:00"
         }
     ],
     "packages-dev": [
