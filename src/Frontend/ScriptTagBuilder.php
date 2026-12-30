@@ -73,4 +73,21 @@ class ScriptTagBuilder {
 
         return $options;
     }
-} 
+
+    /**
+     * Injects defer and custom data attributes into an external <script> tag,
+     * regardless of attribute ordering (e.g. WordPress 7.2 places id before src).
+     */
+    public static function addAttributesToTag( string $tag, string $attributes ): string {
+        return (string) preg_replace_callback(
+            '/<script\b([^>]*\bsrc=[^>]*)>/i',
+            static function ( array $matches ) use ( $attributes ): string {
+                $defer = preg_match( '/\bdefer\b/i', $matches[1] ) ? '' : ' defer';
+
+                return '<script' . $defer . $attributes . $matches[1] . '>';
+            },
+            $tag,
+            1
+        );
+    }
+}

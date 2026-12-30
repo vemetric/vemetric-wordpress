@@ -65,7 +65,7 @@ class ScriptLoader {
                     $track_data_attributes,
                     $mask_paths
                 );
-                return str_replace( 'script src="', 'script defer ' . $attr . ' src="', $tag );
+                return ScriptTagBuilder::addAttributesToTag( $tag, $attr );
             },
             10,
             3
