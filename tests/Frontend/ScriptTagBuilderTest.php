@@ -471,4 +471,64 @@ class ScriptTagBuilderTest extends TestCase {
         $this->assertArrayHasKey('sdk', $result);
         $this->assertEquals('wordpress', $result['sdk']);
     }
-} 
+
+    /**
+     * Test injecting defer and data attributes when src comes first (WordPress 6.x)
+     */
+    public function test_add_attributes_to_tag_wp6_order() {
+        $tag = '<script src="https://cdn.vemetric.com/main.js" id="vmtrc-scr-js"></script>';
+        $attr = ScriptTagBuilder::buildAttributes('test-token', 'https://example.com', true, false, true, '');
+
+        $result = ScriptTagBuilder::addAttributesToTag($tag, $attr);
+
+        $this->assertEquals(
+            '<script defer data-token="test-token" data-host="https://example.com" data-track-outbound-links="false" src="https://cdn.vemetric.com/main.js" id="vmtrc-scr-js"></script>',
+            $result
+        );
+    }
+
+    /**
+     * Test injecting defer and data attributes when id comes before src (WordPress 7.2+)
+     */
+    public function test_add_attributes_to_tag_wp7_order() {
+        $tag = '<script id="vmtrc-scr-js" src="https://cdn.vemetric.com/main.js"></script>';
+        $attr = ScriptTagBuilder::buildAttributes('test-token', 'https://example.com', true, false, true, '/a,/b');
+
+        $result = ScriptTagBuilder::addAttributesToTag($tag, $attr);
+
+        $this->assertEquals(
+            '<script defer data-token="test-token" data-host="https://example.com" data-track-outbound-links="false" data-mask-paths="[&quot;/a&quot;,&quot;/b&quot;]" id="vmtrc-scr-js" src="https://cdn.vemetric.com/main.js"></script>',
+            $result
+        );
+    }
+
+    /**
+     * Test that defer is not duplicated if already present and regex special chars in token are preserved
+     */
+    public function test_add_attributes_to_tag_preserves_existing_defer_and_special_chars() {
+        $tag = '<script id="vmtrc-scr-js" src="https://cdn.vemetric.com/main.js" defer></script>';
+        $attr = ScriptTagBuilder::buildAttributes('tok$1\\2', '', true, true, true, '');
+
+        $result = ScriptTagBuilder::addAttributesToTag($tag, $attr);
+
+        $this->assertEquals(
+            '<script data-token="tok$1\\2" id="vmtrc-scr-js" src="https://cdn.vemetric.com/main.js" defer></script>',
+            $result
+        );
+    }
+
+    /**
+     * Test that inline script tags without src are untouched when combined with an external script tag
+     */
+    public function test_add_attributes_to_tag_skips_inline_script_without_src() {
+        $tag = '<script id="vmtrc-scr-js-before">window.vmtrcq=[];</script><script id="vmtrc-scr-js" src="https://cdn.vemetric.com/main.js"></script>';
+        $attr = ScriptTagBuilder::buildAttributes('test-token', '', true, true, true, '');
+
+        $result = ScriptTagBuilder::addAttributesToTag($tag, $attr);
+
+        $this->assertEquals(
+            '<script id="vmtrc-scr-js-before">window.vmtrcq=[];</script><script defer data-token="test-token" id="vmtrc-scr-js" src="https://cdn.vemetric.com/main.js"></script>',
+            $result
+        );
+    }
+}
